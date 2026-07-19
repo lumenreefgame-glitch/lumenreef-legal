@@ -18,23 +18,14 @@ jobs:
       pages: write
       id-token: write
     steps:
-      - uses: actions/checkout@v4
+      - name: Check out repository
+        uses: actions/checkout@v4
 
-      # Eğer bir build adımı gerekiyorsa (ör. npm build), buraya ekleyin:
-      # - name: Set up Node.js
-      #   uses: actions/setup-node@v4
-      #   with:
-      #     node-version: '20'
-      # - name: Install dependencies
-      #   run: npm ci
-      # - name: Build
-      #   run: npm run build
-
-      # Yükleme için artık güncel sürümü kullanıyoruz:
+      # Eğer siteyi build etmeniz gerekirse burada ekleyin.
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .   # veya sitenizin build çıktısı örn. ./dist
+          path: .
 
   deploy:
     needs: build
