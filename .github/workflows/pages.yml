@@ -5,6 +5,11 @@ on:
     branches:
       - main
 
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -14,10 +19,22 @@ jobs:
       id-token: write
     steps:
       - uses: actions/checkout@v4
+
+      # Eğer bir build adımı gerekiyorsa (ör. npm build), buraya ekleyin:
+      # - name: Set up Node.js
+      #   uses: actions/setup-node@v4
+      #   with:
+      #     node-version: '20'
+      # - name: Install dependencies
+      #   run: npm ci
+      # - name: Build
+      #   run: npm run build
+
+      # Yükleme için artık güncel sürümü kullanıyoruz:
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v1
+        uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: .   # veya sitenizin build çıktısı örn. ./dist
 
   deploy:
     needs: build
